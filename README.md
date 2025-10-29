@@ -35,15 +35,8 @@ churnguard-ai/
 │   ├── chat.py                     # Chat interface components
 │   ├── campaign_ui.py              # Campaign launch UI
 │   └── monitor.py                  # Monitoring dashboard
-│
-├── utils/
-│   ├── __init__.py
-│   ├── validators.py               # Phone/email validation
-│   ├── logger.py                   # Custom logging setup
-│   └── helpers.py                  # Utility functions
-│
-└── data/
-    └── sample_customers.csv        # Sample dataset
+
+
 ```
 
 ## 📦 Module Breakdown
@@ -299,90 +292,7 @@ twilio==8.10.0
 python-dotenv==1.0.0
 ```
 
----
 
-## 🔧 Module Development Guide
-
-### Adding a New Campaign Type
-
-1. **Create campaign module**: `campaigns/new_campaign.py`
-```python
-from campaigns.base_campaign import BaseCampaign
-
-class NewCampaign(BaseCampaign):
-    def __init__(self, *args):
-        super().__init__()
-        # Initialize API clients
-    
-    def validate_targets(self, df, required_cols):
-        # Validation logic
-        pass
-    
-    def send(self, targets_df):
-        # Implementation
-        pass
-```
-
-2. **Add UI component**: `ui/campaign_ui.py`
-```python
-def render_new_campaign(df, model):
-    # UI implementation
-    pass
-```
-
-3. **Register in main app**: `app.py`
-```python
-from campaigns.new_campaign import NewCampaign
-
-# Add to campaign type selection
-campaign_type = st.radio(
-    "Select Campaign Type",
-    ["SMS", "Email", "Voice", "New Type"]
-)
-```
-
-### Adding a New Data Processor
-
-1. **Create processor**: `core/new_processor.py`
-```python
-class NewProcessor:
-    def process(self, df):
-        # Processing logic
-        return processed_df
-```
-
-2. **Integrate**: Update `core/__init__.py`
-```python
-from .new_processor import NewProcessor
-```
-
----
-
-## 🧪 Testing Structure
-
-```
-tests/
-├── __init__.py
-├── test_data_processor.py
-├── test_query_generator.py
-├── test_campaigns.py
-└── test_validators.py
-```
-
-### Example Test
-```python
-# tests/test_validators.py
-import pytest
-from utils.validators import validate_phone_number
-
-def test_valid_phone():
-    assert validate_phone_number("9876543210") == True
-
-def test_invalid_phone():
-    assert validate_phone_number("123") == False
-```
-
----
 
 ## 📊 Data Flow Architecture
 
@@ -396,7 +306,6 @@ User Input → Query Generator → Code Executor → Results
                               Monitor/Logger
 ```
 
----
 
 ## 🔐 Security Best Practices
 
@@ -408,36 +317,6 @@ User Input → Query Generator → Code Executor → Results
 
 ---
 
-## 🚀 Deployment
-
-### Docker Deployment
-```dockerfile
-# Dockerfile
-FROM python:3.9-slim
-
-WORKDIR /app
-COPY requirements.txt .
-RUN pip install -r requirements.txt
-
-COPY . .
-CMD ["streamlit", "run", "app.py"]
-```
-
-### Docker Compose
-```yaml
-# docker-compose.yml
-version: '3.8'
-services:
-  churnguard:
-    build: .
-    ports:
-      - "8501:8501"
-    env_file:
-      - .env
-```
-
----
-
 ## 📚 API Reference
 
 ### Config Module
@@ -446,38 +325,11 @@ from config.settings import Config
 config = Config()
 ```
 
-### Core Module
-```python
-from core.data_processor import preprocess_csv
-from core.query_generator import QueryGenerator
-from core.code_executor import SafeExecutor
-```
 
-### Campaign Module
-```python
-from campaigns.sms_campaign import SMSCampaign
-from campaigns.email_campaign import EmailCampaign
-from campaigns.voice_campaign import VoiceCampaign
-```
-
----
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create feature branch: `git checkout -b feature/new-module`
-3. Follow module structure guidelines
-4. Add tests for new modules
-5. Submit pull request
-
----
-
-## 📄 License
-
-MIT License - See LICENSE file for details
 
 ---
 
 **Built with modular architecture for scalability and maintainability**
+
 
 *Last Updated: October 2025*
